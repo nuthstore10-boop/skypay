@@ -2385,3 +2385,24 @@ body {
 
 /* Telegram floating control remains visible */
 .telegram-float { box-shadow: 0 0 20px rgba(15,159,149,.25) !important; }
+/* SIDE MENU - SKYPAYKH */
+#side-menu {
+    background: #d1d5db !important; /* ប្រផេះស្រាល */
+    color: #0f766e !important;
+}
+
+/* Menu text */
+#side-menu a {
+    color: #0f766e !important; /* ទឹកប៊ិច */
+}
+
+/* Hover effect */
+#side-menu a:hover {
+    background: #0f9f95 !important;
+    color: #ffffff !important;
+}
+
+/* Close button */
+#side-menu .close-btn {
+    color: #0f766e !important;
+}
