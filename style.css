@@ -2223,3 +2223,165 @@ header .menu-btn span,
   border-radius: 15px !important;
 }
    
+
+
+/* ===== SKYPAYKH MILKY WHITE + GREY / TEAL THEME ===== */
+html, body {
+    background: #f7f7f2 !important;
+}
+body {
+    color: #334155 !important;
+}
+/* Main page canvas */
+body {
+    background-image: none !important;
+}
+/* Slide-out navigation: soft grey with teal links */
+.side-menu {
+    background: linear-gradient(160deg, #e5e7eb 0%, #d1d5db 100%) !important;
+    border-right: 3px solid #14b8a6 !important;
+    box-shadow: 12px 0 30px rgba(15, 23, 42, .16) !important;
+}
+.side-menu a {
+    color: #0f766e !important;
+    border-bottom: 1px solid rgba(71, 85, 105, .18) !important;
+    font-weight: 600 !important;
+}
+.side-menu a:hover,
+.side-menu a:focus {
+    color: #ffffff !important;
+    background: #0f9f95 !important;
+    border-radius: 9px;
+    padding-left: 12px;
+}
+.side-menu .close-btn,
+.side-menu .close-btn a {
+    color: #475569 !important;
+}
+/* Round hamburger button: grey + teal */
+header .menu-btn,
+.menu-btn {
+    background: linear-gradient(135deg, #64748b 0%, #0f9f95 100%) !important;
+    border: 2px solid #e5e7eb !important;
+    box-shadow: 0 4px 14px rgba(15, 118, 110, .22) !important;
+}
+header .menu-btn span,
+.menu-btn span {
+    background: #ffffff !important;
+}
+
+
+/* ===== SKYPAYKH MILKY WHITE + GRAY + TEAL THEME ===== */
+:root {
+  --sky-milk: #f7f7f2;
+  --sky-gray: #e5e7eb;
+  --sky-gray-dark: #64748b;
+  --sky-teal: #0f9f95;
+  --sky-teal-dark: #087f78;
+  --sky-ink: #263238;
+}
+
+html, body {
+  background: var(--sky-milk) !important;
+  color: var(--sky-ink);
+}
+
+body {
+  background: var(--sky-milk) !important;
+}
+
+/* Header */
+.header, .ff-header {
+  background: linear-gradient(120deg, #64748b 0%, #0f9f95 100%) !important;
+  box-shadow: 0 8px 22px rgba(15, 70, 70, .14) !important;
+}
+.logo-text h1, .logo-text p, .ff-title { color: #fff !important; }
+.menu-btn, .back-btn, .home-btn {
+  background: rgba(255,255,255,.2) !important;
+}
+
+/* Side menu: gray surface with teal accents */
+.side-menu {
+  background: #e5e7eb !important;
+  color: #263238 !important;
+  border-right: 3px solid #0f9f95;
+  box-shadow: 8px 0 28px rgba(31, 41, 55, .16);
+}
+.side-menu a {
+  color: #334155 !important;
+  border-bottom: 1px solid rgba(100,116,139,.22) !important;
+}
+.side-menu a:hover, .side-menu a:focus {
+  color: #087f78 !important;
+  background: rgba(15,159,149,.10);
+}
+.close-btn { color: #087f78 !important; }
+
+/* Main page surfaces */
+.site-footer {
+  background: linear-gradient(120deg, #e5e7eb, #d8f0ed) !important;
+  color: #475569 !important;
+}
+.games {
+  background: linear-gradient(145deg, #e5e7eb, #dce9e8) !important;
+  box-shadow: 0 12px 30px rgba(31,41,55,.08) !important;
+}
+.games h2 { color: #334155 !important; }
+.games h2::after,
+.game-card::before {
+  background: linear-gradient(90deg, #64748b, #0f9f95) !important;
+}
+.game-card:hover {
+  border-color: #0f9f95 !important;
+  box-shadow: 0 14px 32px rgba(15,159,149,.16) !important;
+}
+
+/* Roblox top-up sections */
+.player-box, #player-info {
+  background: linear-gradient(145deg, #e5e7eb, #dcefeb) !important;
+  color: #263238 !important;
+  border: 1px solid #b8d8d3 !important;
+  box-shadow: 0 8px 24px rgba(31,41,55,.08) !important;
+}
+.player-box > h2, .player-detail h2,
+#player-info .player-detail h2, #player-info .player-detail h3 {
+  color: #334155 !important;
+}
+#player-id {
+  color: #263238 !important;
+  background: #fff !important;
+  border-color: #0f9f95 !important;
+}
+#player-id::placeholder { color: #87939d !important; }
+#player-id:focus { border-color: #087f78 !important; }
+.player-detail span, #player-info .player-detail p { color: #087f78 !important; }
+
+/* Cards and controls */
+.player-box, .package-section, .payment-section {
+  background: #fff !important;
+  color: #263238 !important;
+}
+.player-box h2, .package-section h2, .payment-section h2,
+.payment-title { color: #087f78 !important; }
+#checkPlayerBtn, .pay-btn, .khqr-sheet .pay-btn {
+  background: linear-gradient(120deg, #64748b, #0f9f95) !important;
+  color: #fff !important;
+}
+#checkPlayerBtn:active, .pay-btn:active { transform: scale(.985); }
+.package-card:hover, .package-card.selected,
+.pay-card:hover { border-color: #0f9f95 !important; }
+.package-card p { color: #087f78 !important; }
+.pay-card input { accent-color: #0f9f95 !important; }
+.summary-card { background: #f1f5f4 !important; }
+
+/* QR modal stays white and readable */
+.khqr-sheet { background: #fff !important; }
+.khqr-sheet h2 { color: #087f78 !important; }
+.close-khqr {
+  background: #e5e7eb !important;
+  color: #334155 !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* Telegram floating control remains visible */
+.telegram-float { box-shadow: 0 0 20px rgba(15,159,149,.25) !important; }
