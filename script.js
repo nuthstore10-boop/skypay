@@ -412,7 +412,7 @@ function initBanner() {
   }
 
   const bannerImages = [
-    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3208',
+    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3308',
     'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3210',
     'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3211'
   ];
