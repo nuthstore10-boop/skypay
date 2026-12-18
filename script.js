@@ -186,7 +186,7 @@ async function submitPaidOrder() {
   const button = document.getElementById('paidOrderBtn');
   const message = document.getElementById('paidOrderMessage');
   if (!verifiedRobloxUser || !selectedRobuxPackage) {
-    alert('សូមពិនិត្យ Roblox Username និងជ្រើសរើស Package ជាមុនសិន។');
+    alert('សូមពិនិត្យ Roblox Username និងជ្រើសរើស Package ជាមុនសិន');
     return;
   }
   if (countdownSeconds <= 0) {
@@ -213,7 +213,7 @@ async function submitPaidOrder() {
     if (message) {
       message.style.display = 'block';
       message.style.color = '#15803d';
-      message.textContent = 'បានផ្ញើ Order ទៅ Admin ជោគជ័យ! សូមរង់ចាំការផ្ទៀងផ្ទាត់។';
+      message.textContent = 'បានផ្ញើ Order ទៅ Admin ជោគជ័យ! សូមរង់ចាំការផ្ទៀងផ្ទាត់';
     }
     if (button) button.textContent = 'បានផ្ញើ Order រួចហើយ';
     clearInterval(paymentTimer);
