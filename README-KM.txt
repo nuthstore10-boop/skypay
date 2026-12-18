@@ -23,7 +23,7 @@ Cloudflare Worker ថ្មី
 - Worker មាន POST /order ដែលអាចបង្កើតការបញ្ជាទិញពិត និងប្រើ supplier balance។
 - កុំហៅ /order ពី browser frontend និងកុំដាក់ STORE_SECRET នៅក្នុង script.js។
 - ត្រូវភ្ជាប់ពី backend/server ដែលរក្សា STORE_SECRET ជា secret និងត្រូវផ្ទៀងផ្ទាត់ការទូទាត់មុន។
-- QR ក្នុង Website គឺរូបដែលអ្នកកំណត់ក្នុង assets/icons/aba-qr.jpg ឬកែ URL ក្នុង roblox.html។
+- QR ក្នុង Website គឺរូបដែលអ្នកកំណត់ក្នុង https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3183 ឬកែ URL ក្នុង roblox.html។
 - Telegram support link ក្នុង HTML នៅតែជាតំណចាស់រហូតដល់អ្នកផ្ដល់ Username/Link Telegram ថ្មី។
 
 ការកំណត់ Worker Secrets
