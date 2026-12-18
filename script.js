@@ -168,17 +168,23 @@ async function beginPayment() {
 async function submitPaidOrder() {
   const button = document.getElementById('paidOrderBtn');
   const message = document.getElementById('paidOrderMessage');
+
   if (!verifiedRobloxUser || !selectedRobuxPackage) {
     alert('សូមពិនិត្យ Roblox Username និងជ្រើសរើស Package ជាមុនសិន');
     return;
   }
-  if (countdownSeconds <= 0) {
-    alert('ពេលវេលាបង់ប្រាក់បានផុតកំណត់។ សូមចាប់ផ្តើម Order ថ្មី។');
-    return;
-  }
+
   if (!confirm('សូមបញ្ជាក់ថាអ្នកបានបង់ប្រាក់តាម QR រួចរាល់ហើយ។')) return;
-  if (button) { button.disabled = true; button.textContent = 'កំពុងផ្ញើ Order...'; }
-  if (message) { message.style.display = 'none'; message.textContent = ''; }
+
+  if (button) {
+    button.disabled = true;
+    button.textContent = 'កំពុងផ្ញើ Order...';
+  }
+
+  if (message) {
+    message.style.display = 'none';
+    message.textContent = '';
+  }
   try {
     const response = await fetch(`${SKYPAYKH_WORKER}/order`, {
       method: 'POST',
