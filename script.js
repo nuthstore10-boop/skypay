@@ -1,9 +1,10 @@
-/* E-KENZO Roblox Top Up frontend */
+/* SKYPAYKH Roblox Top Up frontend */
 'use strict';
 
 // Cloudflare Worker proxy configured for this store. The Worker must be deployed
 // and accept POST /lookup with JSON { username: "RobloxUsername" }.
-const ROBLOX_API_PROXY = 'https://jn-roblox-lookup.azhary01966.workers.dev/lookup';
+const SKYPAYKH_WORKER = 'https://skypaykh.nuthstore10.workers.dev';
+const ROBLOX_API_PROXY = `${SKYPAYKH_WORKER}/lookup`;
 
 let verifiedRobloxUser = null;
 let selectedRobuxPackage = null;
@@ -126,7 +127,6 @@ function startPaymentCountdown() {
   };
   tick(); paymentTimer = setInterval(tick, 1000);
 }
-let orderCheckTimer = null;
 
 function closePaymentModal() {
   document.getElementById('khqrModal')?.classList.remove('active');
@@ -153,62 +153,6 @@ function closeOrderResult() {
 window.closeOrderResult = closeOrderResult;
 
 
-function checkOrderStatus(orderId) {
-  clearInterval(orderCheckTimer);
-
-  let finished = false;
-  let checking = false;
-
-  const check = async () => {
-    if (finished || checking) return;
-    checking = true;
-
-    try {
-      const response = await fetch(
-        'https://jn-telegram-api.azhary01966.workers.dev/status?id=' +
-        encodeURIComponent(orderId),
-        { cache: 'no-store' }
-      );
-
-      const result = await response.json();
-
-      if (!response.ok || !result.success) return;
-
-      if (result.status === 'delivered') {
-        finished = true;
-        clearInterval(orderCheckTimer);
-        closePaymentModal();
-
-        showOrderResult(
-          'ការបញ្ជាទិញជោគជ័យ!',
-          'Robux ត្រូវបានបញ្ជូនទៅគណនី Roblox របស់អ្នករួចរាល់។'
-        );
-      } else if (
-        ['cancelled', 'failed', 'supplier_error'].includes(result.status)
-      ) {
-        finished = true;
-        clearInterval(orderCheckTimer);
-        closePaymentModal();
-
-        showOrderResult(
-          'ការបញ្ជាទិញមិនបានជោគជ័យ',
-          result.supplierError ||
-          'សូមទាក់ទង Admin ដើម្បីពិនិត្យការបញ្ជាទិញរបស់អ្នក។'
-        );
-      }
-    } catch (error) {
-      console.error('Order status check error:', error);
-    } finally {
-      checking = false;
-    }
-  };
-
-  check();
-  orderCheckTimer = setInterval(check, 5000);
-}
-
-
-
 async function beginPayment() {
   if (!verifiedRobloxUser) {
     alert('សូមបញ្ចូល Roblox Username ជាមុនសិន!');
@@ -222,51 +166,18 @@ async function beginPayment() {
     return;
   }
 
+  // This stage only displays the store's configured QR for manual payment.
+  // It deliberately does NOT submit a supplier order before payment is verified.
   const modal = document.getElementById('khqrModal');
   const qrImage = document.getElementById('khqrImage');
 
-  if (qrImage) {
-    qrImage.src =
-      'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3031';
-
-    qrImage.onerror = () => {
-      alert('មិនអាចទាញរូប KHQR បានទេ។');
-    };
+  if (qrImage && !qrImage.getAttribute('src')) {
+    qrImage.src = 'assets/icons/aba-qr.jpg';
   }
 
-  try {
-    const response = await fetch(
-      'https://jn-telegram-api.azhary01966.workers.dev/order-3',
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          username: verifiedRobloxUser.username,
-          userId: String(verifiedRobloxUser.id),
-          displayName: verifiedRobloxUser.displayName || '',
-          packageName: selectedRobuxPackage.name,
-          price: selectedRobuxPackage.price
-        })
-      }
-    );
-
-    const result = await response.json();
-
-    if (!response.ok || !result.success || !result.orderId) {
-      throw new Error(result.message || 'Telegram notification failed');
-    }
-
-    if (modal) {
-      modal.classList.add('active');
-      startPaymentCountdown();
-      checkOrderStatus(result.orderId);
-    }
-
-  } catch (error) {
-  console.error('Telegram notification error:', error);
-  alert('បញ្ហាផ្ញើទៅ Telegram៖ ' + error.message);
+  if (modal) {
+    modal.classList.add('active');
+    startPaymentCountdown();
   }
 }
 
@@ -393,7 +304,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 });
-/* ===== LUFFY WHITE SNOWFLAKES ❄️ ===== */
+/* ===== SKYPAYKH WHITE SNOWFLAKES ❄️ ===== */
 
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -444,7 +355,7 @@ async function saveQrCode() {
 
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'LUFFY-KHQR.png';
+    link.download = 'SKYPAYKH-KHQR.png';
 
     document.body.appendChild(link);
     link.click();
