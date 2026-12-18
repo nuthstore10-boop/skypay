@@ -114,7 +114,7 @@ function selectPackage(card) {
 
 function closePaymentModal() {
   document.getElementById('khqrModal')?.classList.remove('active');
-  clearInterval(paymentTimer);
+  
   clearInterval(orderCheckTimer);
 }
 
@@ -199,7 +199,7 @@ async function submitPaidOrder() {
       message.textContent = 'បានផ្ញើ Order ទៅ Admin ជោគជ័យ! សូមរង់ចាំការផ្ទៀងផ្ទាត់';
     }
     if (button) button.textContent = 'បានផ្ញើ Order រួចហើយ';
-    clearInterval(paymentTimer);
+    
   } catch (error) {
     if (message) {
       message.style.display = 'block';
