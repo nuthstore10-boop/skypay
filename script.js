@@ -182,6 +182,52 @@ async function beginPayment() {
 }
 
 
+async function submitPaidOrder() {
+  const button = document.getElementById('paidOrderBtn');
+  const message = document.getElementById('paidOrderMessage');
+  if (!verifiedRobloxUser || !selectedRobuxPackage) {
+    alert('សូមពិនិត្យ Roblox Username និងជ្រើសរើស Package ជាមុនសិន។');
+    return;
+  }
+  if (countdownSeconds <= 0) {
+    alert('ពេលវេលាបង់ប្រាក់បានផុតកំណត់។ សូមចាប់ផ្តើម Order ថ្មី។');
+    return;
+  }
+  if (!confirm('សូមបញ្ជាក់ថាអ្នកបានបង់ប្រាក់តាម QR រួចរាល់ហើយ។')) return;
+  if (button) { button.disabled = true; button.textContent = 'កំពុងផ្ញើ Order...'; }
+  if (message) { message.style.display = 'none'; message.textContent = ''; }
+  try {
+    const response = await fetch(`${SKYPAYKH_WORKER}/order`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        username: verifiedRobloxUser.username,
+        userId: String(verifiedRobloxUser.id),
+        displayName: verifiedRobloxUser.displayName || '',
+        packageName: selectedRobuxPackage.name,
+        price: '$' + selectedRobuxPackage.price.toFixed(2)
+      })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || result.success === false) throw new Error(result.message || `HTTP ${response.status}`);
+    if (message) {
+      message.style.display = 'block';
+      message.style.color = '#15803d';
+      message.textContent = 'បានផ្ញើ Order ទៅ Admin ជោគជ័យ! សូមរង់ចាំការផ្ទៀងផ្ទាត់។';
+    }
+    if (button) button.textContent = 'បានផ្ញើ Order រួចហើយ';
+    clearInterval(paymentTimer);
+  } catch (error) {
+    if (message) {
+      message.style.display = 'block';
+      message.style.color = '#dc2626';
+      message.textContent = 'ផ្ញើ Order មិនបានទេ៖ ' + error.message;
+    }
+    if (button) { button.disabled = false; button.textContent = 'បានបង់ប្រាក់រួចហើយ / ផ្ញើ Order'; }
+  }
+}
+window.submitPaidOrder = submitPaidOrder;
+
 function initBanner() {
   const banner = document.getElementById('banner');
   const slider = document.querySelector('.banner-slider');
