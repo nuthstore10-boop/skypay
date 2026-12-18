@@ -4,124 +4,214 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Roblox Top Up | SKYPAYKH</title>
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="storefront.css">
+<style>
+  /* Falling snow / sparkle drop animation */
+  .sky-particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 50;
+  }
+
+  .sky-flake {
+    position: absolute;
+    top: -18px;
+    border-radius: 999px;
+    background: radial-gradient(circle, #ffffff 45%, rgba(124, 196, 255, 0.35) 100%);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+    opacity: 0.85;
+    animation: skySnowFall linear infinite;
+    will-change: transform;
+  }
+
+  .sky-flake.sparkle {
+    border-radius: 2px;
+    background: linear-gradient(135deg, #ffffff, #7cc4ff);
+    box-shadow: 0 0 10px rgba(0, 133, 255, 0.45);
+    animation-name: skySparkleFall;
+  }
+
+  @keyframes skySnowFall {
+    0% {
+      transform: translate3d(0, -18px, 0) scale(0.85);
+      opacity: 0;
+    }
+    12% {
+      opacity: 0.9;
+    }
+    50% {
+      transform: translate3d(18px, 52vh, 0) scale(1);
+      opacity: 0.78;
+    }
+    100% {
+      transform: translate3d(-14px, 108vh, 0) scale(0.9);
+      opacity: 0;
+    }
+  }
+
+  @keyframes skySparkleFall {
+    0% {
+      transform: translate3d(0, -18px, 0) rotate(45deg) scale(0.6);
+      opacity: 0;
+    }
+    20% {
+      opacity: 0.95;
+    }
+    50% {
+      transform: translate3d(-16px, 50vh, 0) rotate(225deg) scale(1.05);
+      opacity: 0.7;
+    }
+    100% {
+      transform: translate3d(14px, 108vh, 0) rotate(405deg) scale(0.65);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sky-particles {
+      display: none;
+    }
+  }
+</style>
 </head>
 <body>
 
 <header class="header">
-  <div class="logo">
+  <a href="index.html" class="logo" aria-label="Go to SKYPAYKH home">
     <img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3209" alt="SKYPAYKH">
-    <div class="logo-text"><h1>SKYPAYKH</h1><p>Roblox Top Up</p></div>
-  </div>
-   <button onclick="openMenu()"
-  style="
-  width:50px;
-  height:50px;
-  border-radius:50%;
-  border:2px solid white;
-  background:linear-gradient(120deg,#168BFA,#35C5F0,#B9F3FF);
-  color:white;
-  font-size:30px;
-  font-weight:bold;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-  flex-shrink:0;
-  ">
-  ☰
-   </button>
-</header>
-  <div id="side-menu" class="side-menu">
-  <a href="javascript:void(0)" class="close-btn" onclick="closeMenu()">✕</a>
-  <a href="index.html"> ទំព័រដើម</a>
-  <a href="roblox.html"> Roblox</a>
-  <a href="https://t.me/rbeab_serj" target="_blank" rel="noopener"> support</a>
-  
-  </div>
-  <section>
-<section class="player-box" id="robloxLookup" style="background:#B9F3FF !important; color:#172554 !important;">
-  <h2>ពិនិត្យឈ្មោះ Roblox</h2>
-  <p class="roblox-help"></p>
-  <input type="text" id="player-id" placeholder="បញ្ចូល Roblox Username" autocomplete="off" maxlength="20">
-  <button id="checkPlayerBtn" type="button">ស្វែងរកអ្នកប្រើប្រាស់</button>
-  <div id="loading" class="roblox-status" style="display:none">⏳ កំពុងស្វែងរក...</div>
-  <div id="lookupError" class="roblox-error" role="alert" style="display:none"></div>
-  <div id="player-info" class="player-info" style="display:none">
-    <img id="robloxAvatar" src="assets/icons/player.png" class="player-avatar" alt="Roblox Avatar">
-    <div class="player-detail">
-      <h3 id="player-name">Roblox User</h3>
-      <p>Username: <strong id="robloxUsername">-</strong></p>
-      <p>User ID: <strong id="player-id-show">-</strong></p>
+    <div class="logo-text">
+      <h1>SKYPAYKH</h1>
+      <p>Roblox Top Up</p>
     </div>
-  </div>
-  <p class="roblox-verified" id="verifiedMessage" style="display:none">✓ បានផ្ទៀងផ្ទាត់គណនី Roblox រួចរាល់</p>
-</section>
-<section class="package-section" id="packageSection">
-  <h2>ជ្រើសរើសកញ្ចប់ Robux</h2>
-  <p class="roblox-help">មិនដាក់អាខោនដែរជាប់ select / kid </p>
-  <div class="package-grid" id="robuxPackages">
-    <button class="package-card" type="button" data-name="50 Robux" data-price="0.39"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>50 Robux</h3><p>$0.39</p></button>
-    <button class="package-card" type="button" data-name="100 Robux" data-price="0.75"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>100 Robux</h3><p>$0.75</p></button>
-    <button class="package-card" type="button" data-name="200 Robux" data-price="1.50"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>200 Robux</h3><p>$1.50</p></button>
-    <button class="package-card" type="button" data-name="300 Robux" data-price="2.25"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>300 Robux</h3><p>$2.25</p></button>
-    <button class="package-card" type="button" data-name="400 Robux" data-price="2.99"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>400 Robux</h3><p>$2.99</p></button>
-    <button class="package-card" type="button" data-name="500 Robux" data-price="3.75"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>500 Robux</h3><p>$3.75</p></button>
-    <button class="package-card" type="button" data-name="1000 Robux" data-price="7.49"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>1000 Robux</h3><p>$7.49</p></button>
-  </div>
-</section>
-<section id="paymentSection" class="payment-section">
-  <h2 class="payment-title">ជ្រើសរើស ធនាគារ</h2>
-  <label class="pay-card"><img src="assets/icons/aba.png" class="pay-logo" alt="ABA"><div class="pay-info"><h3>ABA Bank</h3><p>Scan with ABA App</p></div><input type="radio" name="payment" value="aba" checked></label>
-  <label class="pay-card"><img src="assets/icons/acleda.png" class="pay-logo" alt="ACLEDA"><div class="pay-info"><h3>ACLEDA Bank</h3><p>Mobile Banking</p></div><input type="radio" name="payment" value="acleda"></label>
-  <label class="pay-card"><img src="assets/icons/khqr.png" class="pay-logo" alt="KHQR"><div class="pay-info"><h3>KHQR</h3><p>Universal QR Payment</p></div><input type="radio" name="payment" value="khqr"></label>
-  <div class="summary-card"><div class="summary-row"><span id="selectedPackage">មិនទាន់ជ្រើសរើស</span><span id="selectedPrice">$0.00</span></div><div class="summary-row"><span>Roblox Username</span><span id="summaryUsername">-</span></div></div>
-  <button id="payNow" class="pay-btn" type="button">បន្តបង់ប្រាក់</button>
-</section>
+  </a>
+  <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="side-menu" onclick="openMenu()">
+    ☰
+  </button>
+</header>
 
-<div id="khqrModal" class="khqr-modal">
+<nav id="side-menu" class="side-menu" aria-label="Main navigation">
+  <a href="javascript:void(0)" class="close-btn" aria-label="Close menu" onclick="closeMenu()">✕</a>
+  <a href="index.html">ទំព័រដើម</a>
+  <a href="roblox.html">Roblox</a>
+  <a href="https://t.me/rbeab_serj" target="_blank" rel="noopener noreferrer">Support</a>
+  <a href="https://t.me/nuth_robux" target="_blank" rel="noopener noreferrer">ទំនាក់ទំនង</a>
+</nav>
+
+<main class="checkout">
+  <section class="player-box" id="robloxLookup">
+    <h2>ពិនិត្យឈ្មោះ Roblox</h2>
+    <p class="roblox-help">សូមបញ្ចូល Roblox Username ដើម្បីផ្ទៀងផ្ទាត់គណនី</p>
+    <input type="text" id="player-id" placeholder="បញ្ចូល Roblox Username" autocomplete="off" maxlength="20">
+    <button id="checkPlayerBtn" type="button">ស្វែងរកអ្នកប្រើប្រាស់</button>
+    <div id="loading" class="roblox-status" style="display:none">⏳ កំពុងស្វែងរក...</div>
+    <div id="lookupError" class="roblox-error" role="alert" style="display:none"></div>
+    <div id="player-info" class="player-info" style="display:none">
+      <img id="robloxAvatar" src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3239" class="player-avatar" alt="Roblox Avatar">
+      <div class="player-detail">
+        <h3 id="player-name">Roblox User</h3>
+        <p>Username: <strong id="robloxUsername">-</strong></p>
+        <p>User ID: <strong id="player-id-show">-</strong></p>
+      </div>
+    </div>
+    <p class="roblox-verified" id="verifiedMessage" style="display:none">✓ បានផ្ទៀងផ្ទាត់គណនី Roblox រួចរាល់</p>
+  </section>
+
+  <section class="package-section" id="packageSection">
+    <h2>ជ្រើសរើសកញ្ចប់ Robux</h2>
+    <p class="roblox-help">មិនដាក់អាខោនដែលជាប់ select / kid</p>
+    <div class="package-grid" id="robuxPackages">
+      <button class="package-card" type="button" data-name="50 Robux" data-price="0.39"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>50 Robux</h3><p>$0.39</p></button>
+      <button class="package-card" type="button" data-name="100 Robux" data-price="0.75"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>100 Robux</h3><p>$0.75</p></button>
+      <button class="package-card" type="button" data-name="200 Robux" data-price="1.50"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>200 Robux</h3><p>$1.50</p></button>
+      <button class="package-card" type="button" data-name="300 Robux" data-price="2.25"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>300 Robux</h3><p>$2.25</p></button>
+      <button class="package-card" type="button" data-name="400 Robux" data-price="2.99"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>400 Robux</h3><p>$2.99</p></button>
+      <button class="package-card" type="button" data-name="500 Robux" data-price="3.75"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>500 Robux</h3><p>$3.75</p></button>
+      <button class="package-card" type="button" data-name="1000 Robux" data-price="7.49"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>1000 Robux</h3><p>$7.49</p></button>
+    </div>
+  </section>
+
+  <section id="paymentSection" class="payment-section">
+    <h2 class="payment-title">ជ្រើសរើស ធនាគារ</h2>
+    <label class="pay-card">
+      <img src="assets/icons/aba.png" class="pay-logo" alt="ABA">
+      <div class="pay-info"><h3>ABA Bank</h3><p>Scan with ABA App</p></div>
+      <input type="radio" name="payment" value="aba" checked>
+    </label>
+    <label class="pay-card">
+      <img src="assets/icons/acleda.png" class="pay-logo" alt="ACLEDA">
+      <div class="pay-info"><h3>ACLEDA Bank</h3><p>Mobile Banking</p></div>
+      <input type="radio" name="payment" value="acleda">
+    </label>
+    <label class="pay-card">
+      <img src="assets/icons/khqr.png" class="pay-logo" alt="KHQR">
+      <div class="pay-info"><h3>KHQR</h3><p>Universal QR Payment</p></div>
+      <input type="radio" name="payment" value="khqr">
+    </label>
+    <div class="summary-card">
+      <div class="summary-row"><span id="selectedPackage">មិនទាន់ជ្រើសរើស</span><span id="selectedPrice">$0.00</span></div>
+      <div class="summary-row"><span>Roblox Username</span><span id="summaryUsername">-</span></div>
+    </div>
+    <button id="payNow" class="pay-btn" type="button">បន្តបង់ប្រាក់</button>
+  </section>
+</main>
+
+<div id="khqrModal" class="khqr-modal" role="dialog" aria-modal="true" aria-labelledby="khqrTitle">
   <div class="khqr-sheet">
-    <button id="closeKhqr" class="close-khqr" type="button">✕</button>
-
-    <h2>ស្កែន QR ដើម្បីបង់លុយ</h2>
-
+    <button id="closeKhqr" class="close-khqr" type="button" aria-label="Close">✕</button>
+    <h2 id="khqrTitle">ស្កែន QR ដើម្បីបង់លុយ</h2>
     <img id="khqrImage"
       src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3183"
       class="khqr-image"
       alt="Payment QR">
-
-    <button type="button" onclick="saveQrCode()"
-style="
-display:block;
-width:90%;
-max-width:380px;
-min-height:58px;
-margin:22px auto;
-border:0;
-border-radius:18px;
-background:linear-gradient(135deg,#168BFA,#35C5F0);
-color:white;
-font-size:20px;
-font-weight:800;
-box-shadow:0 7px 18px rgba(22,139,250,.3);
-">
-$ រក្សាទុករូបភាព QR
-    </button>
-<p id="orderStatusMessage"
-   role="status"
-   aria-live="polite"
-   style="display:none;text-align:center;font-weight:700;margin:8px auto 20px;padding:10px;">
-</p>
-
+    <button type="button" onclick="saveQrCode()" class="save-qr">$ រក្សាទុករូបភាព QR</button>
+    <p id="orderStatusMessage"
+       role="status"
+       aria-live="polite"
+       style="display:none;text-align:center;font-weight:700;margin:8px auto 20px;padding:10px;">
+    </p>
   </div>
 </div>
 
 <footer class="site-footer">© 2026 SKYPAYKH Roblox Top Up. All Rights Reserved.</footer>
 
-  <script src="script.js">
-  
+<div class="sky-particles" aria-hidden="true"></div>
 
+<script>
+  (function initSkyParticles() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    const layer = document.querySelector('.sky-particles');
+    if (!layer) return;
+
+    const isMobile = window.innerWidth < 600;
+    const count = isMobile ? 16 : 28;
+    const fragment = document.createDocumentFragment();
+
+    for (let i = 0; i < count; i++) {
+      const flake = document.createElement('span');
+      const isSparkle = i % 4 === 0;
+      const size = isSparkle ? (6 + Math.random() * 5) : (4 + Math.random() * 6);
+
+      flake.className = isSparkle ? 'sky-flake sparkle' : 'sky-flake';
+      flake.style.width = `${size}px`;
+      flake.style.height = `${size}px`;
+      flake.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+      flake.style.animationDuration = `${(7 + Math.random() * 8).toFixed(2)}s`;
+      flake.style.animationDelay = `${(-Math.random() * 12).toFixed(2)}s`;
+
+      fragment.appendChild(flake);
+    }
+
+    layer.appendChild(fragment);
+  })();
 </script>
+<script src="script.js"></script>
 </body>
-  </html>
-  
+</html>

@@ -1,75 +1,211 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="km">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment | SKYPAYKH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="storefront.css">
+<style>
+  :root {
+    --sky-dark: #006fd6;
+    --sky-main: #0085ff;
+    --sky-soft: #7cc4ff;
+    --sky-border: #cce7ff;
+    --bg-sky: #eef7ff;
+    --card-bg: #ffffff;
+    --text-main: #13324f;
+    --text-muted: #587896;
+    --shadow-sky: 0 8px 20px rgba(0, 133, 255, 0.16);
+  }
 
-<title>Payment - E-KENZO TOP UP</title>
+  * {
+    box-sizing: border-box;
+  }
 
-<link rel="stylesheet" href="style.css">
+  body.standalone-payment.bluesky-theme {
+    margin: 0;
+    background-color: var(--bg-sky);
+    color: var(--text-main);
+    font-family: 'Kantumruy Pro', 'Poppins', sans-serif;
+    background-image: radial-gradient(rgba(0, 133, 255, 0.16) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+    min-height: 100vh;
+    padding: 16px;
+  }
 
+  .payment-header {
+    max-width: 640px;
+    margin: 0 auto 16px;
+    background: linear-gradient(135deg, #0085ff, #5cb8ff);
+    color: #fff;
+    padding: 14px 18px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-sky);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .payment-header h1 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border: 1.5px solid var(--sky-border);
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: var(--shadow-sky);
+  }
+
+  .container h2 {
+    margin: 18px 0 10px;
+    font-size: 1.05rem;
+    color: var(--sky-dark);
+  }
+
+  .container h2:first-child {
+    margin-top: 0;
+  }
+
+  .player-box {
+    background: #f4faff;
+    border: 1.5px solid var(--sky-border);
+    border-radius: 18px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+
+  .player-box h3 {
+    margin: 0 0 8px;
+    font-size: 0.98rem;
+    color: var(--sky-dark);
+  }
+
+  .player-box p {
+    margin: 4px 0;
+    font-size: 0.92rem;
+  }
+
+  .qr-card {
+    text-align: center;
+    background: #f4faff;
+    border: 1.5px solid var(--sky-border);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .qr-image {
+    width: 100%;
+    max-width: 260px;
+    border-radius: 16px;
+    border: 1.5px solid var(--sky-border);
+    display: block;
+    margin: 0 auto 10px;
+  }
+
+  .qr-caption {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .upload-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 18px;
+    border: 1.5px dashed var(--sky-soft);
+    background: #f9fcff;
+    margin-bottom: 14px;
+  }
+
+  .receipt-preview {
+    max-width: 220px;
+    max-height: 220px;
+    border-radius: 14px;
+    border: 1.5px solid var(--sky-border);
+    display: none;
+    object-fit: cover;
+  }
+
+  .order-btn {
+    width: 100%;
+    background: linear-gradient(180deg, #38a2ff 0%, #0085ff 100%);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    font-weight: 700;
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 12px 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #005bb5, 0 8px 16px rgba(0, 133, 255, 0.25);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .order-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #005bb5;
+  }
+
+  .error-text {
+    color: #be123c;
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 12px;
+  }
+
+  #order-result {
+    margin-top: 14px;
+  }
+</style>
 </head>
+<body class="standalone-payment bluesky-theme">
 
-<body>
-
-<a href="roblox.html" class="back-btn">⬅️ Back</a>
-
-<header>
-<h1>💳 Payment</h1>
+<header class="payment-header">
+  <h1>💳 Payment</h1>
+  <a href="roblox.html" class="back-btn">⬅️ Back</a>
 </header>
 
-<div class="container">
+<main class="container">
+  <h2>Scan KHQR</h2>
 
-<h2>Scan KHQR</h2>
-<div class="player-box">
+  <div class="player-box">
+    <h3>Order Information</h3>
+    <p><b>Roblox Username:</b> <span id="show-username">-</span></p>
+    <p><b>Roblox User ID:</b> <span id="show-uid">-</span></p>
+    <p><b>Package:</b> <span id="show-package">-</span></p>
+    <p><b>Payment Method:</b> <span id="show-method">KHQR</span></p>
+  </div>
 
-<h3>Order Information</h3>
-
-<p><b>Roblox User ID:</b> <span id="show-uid">-</span></p>
-
-<p><b>Package:</b> <span id="show-package">-</span></p>
-
-</div>
-
-<img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3183" class="qr-image" alt="KHQR">
-
-<p>
-សូមស្កេន KHQR ខាងលើដើម្បីបង់ប្រាក់។
-</p>
-
-<h2>Upload Receipt</h2>
-
-<input type="file" id="receipt">
-
-<button onclick="createOrder()">
-Create Order
-</button>
-
-<p id="order-result"></p></div>
-
-<script>
-function createOrder(){
-
-const orderId = "EK" + Math.floor(Math.random()*1000000);
-
-document.getElementById("order-result").innerHTML = `
-<div class="player-box">
-<h3>✅ Order Created</h3>
-
-<p><b>Order ID:</b> ${orderId}</p>
-
-<p><b>Status:</b> Waiting for Payment Verification</p>
-
-<p>
-សូមរង់ចាំ Admin ពិនិត្យការបង់ប្រាក់របស់អ្នក។
-</p>
-
-</div>
-`;
-
-}
-</script>
-
-</body>
-</html>
+  <div class="qr-card">
+    <img id

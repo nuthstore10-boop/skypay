@@ -4,11 +4,376 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SKYPAYKH | Roblox Top Up</title>
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="storefront.css">
+<style>
+  :root {
+    --sky-dark: #006fd6;
+    --sky-main: #0085ff;
+    --sky-soft: #7cc4ff;
+    --sky-border: #cce7ff;
+    --bg-sky: #eef7ff;
+    --card-bg: #ffffff;
+    --text-main: #13324f;
+    --text-muted: #587896;
+    --shadow-sky: 0 8px 20px rgba(0, 133, 255, 0.16);
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body.bluesky-theme {
+    margin: 0;
+    background-color: var(--bg-sky);
+    color: var(--text-main);
+    font-family: 'Kantumruy Pro', 'Poppins', sans-serif;
+    background-image: radial-gradient(rgba(0, 133, 255, 0.16) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .header {
+    background: linear-gradient(135deg, #0085ff, #5cb8ff);
+    color: #fff;
+    padding: 12px 16px;
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 18px;
+    box-shadow: var(--shadow-sky);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header .logo img {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #fff;
+  }
+
+  .header .logo-text h1 {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.1;
+    font-family: 'Poppins', 'Kantumruy Pro', sans-serif;
+  }
+
+  .header .logo-text p {
+    margin: 2px 0 0;
+    font-size: 0.78rem;
+    opacity: 0.92;
+  }
+
+  .menu-toggle {
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+
+  .side-menu {
+    position: fixed;
+    top: 0;
+    right: -280px;
+    width: 260px;
+    height: 100vh;
+    background: #fff;
+    border-left: 1.5px solid var(--sky-border);
+    box-shadow: -10px 0 28px rgba(0, 111, 214, 0.16);
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 200;
+    transition: right 0.22s ease;
+  }
+
+  .side-menu.open {
+    right: 0;
+  }
+
+  .side-menu a {
+    color: var(--text-main);
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-weight: 600;
+    background: #f4faff;
+    border: 1px solid var(--sky-border);
+  }
+
+  .side-menu a.close-btn {
+    align-self: flex-end;
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    padding: 4px 10px;
+  }
+
+  .menu-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(19, 50, 79, 0.35);
+    z-index: 150;
+    display: none;
+  }
+
+  .menu-backdrop.open {
+    display: block;
+  }
+
+  .storefront {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px;
+    flex: 1;
+  }
+
+  .ticker-bar {
+    background: #fff;
+    border: 1.5px solid var(--sky-border);
+    border-radius: 999px;
+    margin-bottom: 14px;
+    padding: 8px 16px;
+    color: var(--sky-dark);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 133, 255, 0.12);
+  }
+
+  .banner {
+    background: var(--card-bg);
+    border: 1.5px solid var(--sky-border);
+    border-radius: 20px;
+    padding: 10px;
+    box-shadow: var(--shadow-sky);
+  }
+
+  .banner-slider {
+    overflow: hidden;
+    border-radius: 16px;
+  }
+
+  .banner-slider img {
+    width: 100%;
+    display: block;
+    border-radius: 16px;
+  }
+
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--sky-border);
+  }
+
+  .dot.active {
+    width: 22px;
+    background: var(--sky-main);
+  }
+
+  .games {
+    margin-top: 22px;
+  }
+
+  .games h2 {
+    margin: 0 0 12px;
+    font-size: 1.15rem;
+    color: var(--sky-dark);
+  }
+
+  .game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+  }
+
+  .game-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--card-bg);
+    border: 1.5px solid var(--sky-border);
+    border-radius: 20px;
+    padding: 14px;
+    text-decoration: none;
+    color: var(--text-main);
+    box-shadow: var(--shadow-sky);
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+
+  .game-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--sky-main);
+  }
+
+  .game-card img {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    object-fit: cover;
+  }
+
+  .game-card h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .game-card span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .game-arrow {
+    margin-left: auto;
+    color: var(--sky-main);
+    font-weight: 700;
+  }
+
+  .telegram-float {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #38a2ff 0%, #0085ff 100%);
+    border: 2px solid #fff;
+    box-shadow: 0 4px 0 #005bb5, var(--shadow-sky);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 120;
+  }
+
+  .telegram-float img {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .online-dot {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #22c55e;
+    border: 2px solid #fff;
+  }
+
+  .site-footer {
+    text-align: center;
+    padding: 18px 16px 28px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  /* Falling snow / sparkle drop animation */
+  .sky-particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 50;
+  }
+
+  .sky-flake {
+    position: absolute;
+    top: -18px;
+    border-radius: 999px;
+    background: radial-gradient(circle, #ffffff 45%, rgba(124, 196, 255, 0.35) 100%);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+    opacity: 0.85;
+    animation: skySnowFall linear infinite;
+    will-change: transform;
+  }
+
+  .sky-flake.sparkle {
+    border-radius: 2px;
+    background: linear-gradient(135deg, #ffffff, #7cc4ff);
+    box-shadow: 0 0 10px rgba(0, 133, 255, 0.45);
+    animation-name: skySparkleFall;
+  }
+
+  @keyframes skySnowFall {
+    0% {
+      transform: translate3d(0, -18px, 0) scale(0.85);
+      opacity: 0;
+    }
+    12% {
+      opacity: 0.9;
+    }
+    50% {
+      transform: translate3d(18px, 52vh, 0) scale(1);
+      opacity: 0.78;
+    }
+    100% {
+      transform: translate3d(-14px, 108vh, 0) scale(0.9);
+      opacity: 0;
+    }
+  }
+
+  @keyframes skySparkleFall {
+    0% {
+      transform: translate3d(0, -18px, 0) rotate(45deg) scale(0.6);
+      opacity: 0;
+    }
+    20% {
+      opacity: 0.95;
+    }
+    50% {
+      transform: translate3d(-16px, 50vh, 0) rotate(225deg) scale(1.05);
+      opacity: 0.7;
+    }
+    100% {
+      transform: translate3d(14px, 108vh, 0) rotate(405deg) scale(0.65);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sky-particles {
+      display: none;
+    }
+  }
+</style>
 </head>
-<body>
-</header>
-<header class="header" style="background:linear-gradient(120deg,#168BFA,#87CEEB,#B9F3FF) !important;">
+<body class="bluesky-theme">
+
+<header class="header">
   <div class="logo">
     <img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3209" alt="SKYPAYKH">
     <div class="logo-text">
@@ -16,64 +381,113 @@
       <p>Roblox Top Up</p>
     </div>
   </div>
- <button onclick="openMenu()"
-  style="
-  width:50px;
-  height:50px;
-  border-radius:50%;
-  border:2px solid white;
-  background:linear-gradient(120deg,#168BFA,#35C5F0,#B9F3FF);
-  color:white;
-  font-size:30px;
-  font-weight:bold;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-  flex-shrink:0;
-  ">
-  ☰
- </button>
+  <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="side-menu" onclick="openMenu()">
+    ☰
+  </button>
 </header>
-<div id="side-menu" class="side-menu">
-  <a href="javascript:void(0)" class="close-btn" onclick="closeMenu()">✕</a>
-  <a href="index.html"> ទំព័រដើម</a>
-  <a href="roblox.html"> Roblox</a>
-  <a href="https://t.me/rbeab_serj" target="_blank" rel="noopener"> support</a>
-  <a href="https://t.me/nuth_robux" target="_blank" rel="noopener"> ទំនាក់ទំនង</a>
-</div>
-<section class="banner">
-  <div class="banner-slider">
-    <img id="banner" src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3308" alt="Banner">
-  </div>
-  <div class="dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
-</section>
-<section class="games" style="background:#B9F3FF !important; color:#172554 !important;">
-  <h2>ជ្រើសរើសហ្គេម</h2>
-  <div class="game-grid">
-    <a href="roblox.html" class="game-card">
-      <img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3239" alt="Roblox">
-      <h3>Roblox</h3>
-    </a>
-  </div>
-</section>
-<a href="https://t.me/nuth_robux" class="telegram-float" target="_blank" rel="noopener">
-  <img src="assets/icons/telegram.jpeg" alt="Telegram"><span class="online-dot"></span><span class="online-text"></span>
+
+<div id="menu-backdrop" class="menu-backdrop" onclick="closeMenu()"></div>
+
+<nav id="side-menu" class="side-menu" aria-label="Main navigation">
+  <a href="javascript:void(0)" class="close-btn" aria-label="Close menu" onclick="closeMenu()">✕</a>
+  <a href="index.html">ទំព័រដើម</a>
+  <a href="roblox.html">Roblox</a>
+  <a href="https://t.me/rbeab_serj" target="_blank" rel="noopener noreferrer">Support</a>
+  <a href="https://t.me/nuth_robux" target="_blank" rel="noopener noreferrer">ទំនាក់ទំនង</a>
+</nav>
+
+<main class="storefront">
+  <div class="ticker-bar">SKYPAYKH — បញ្ចូល Robux លឿន និងសុវត្ថិភាព</div>
+
+  <section class="banner">
+    <div class="banner-slider">
+      <img id="banner" src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3308" alt="SKYPAYKH Banner">
+    </div>
+    <div class="dots" role="tablist" aria-label="Banner slides">
+      <button type="button" class="dot active" aria-label="Slide 1"></button>
+      <button type="button" class="dot" aria-label="Slide 2"></button>
+      <button type="button" class="dot" aria-label="Slide 3"></button>
+    </div>
+  </section>
+
+  <section class="games">
+    <h2>ជ្រើសរើសហ្គេម</h2>
+    <div class="game-grid">
+      <a href="roblox.html" class="game-card">
+        <img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3239" alt="Roblox">
+        <div>
+          <h3>Roblox</h3>
+          <span>Browse Robux packages</span>
+        </div>
+        <span class="game-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<a href="https://t.me/nuth_robux" class="telegram-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on Telegram">
+  <img src="assets/icons/telegram.jpeg" alt="Telegram">
+  <span class="online-dot" aria-hidden="true"></span>
 </a>
+
 <footer class="site-footer">© 2026 SKYPAYKH Roblox Top Up. All Rights Reserved.</footer>
 
-  <script src="script.js"></script>
+<div class="sky-particles" aria-hidden="true"></div>
 
 <script>
-for(let i=0;i<80;i++){
-    const snow=document.createElement("div");
-    snow.className="snow";
-    snow.style.left=Math.random()*100+"vw";
-    snow.style.animationDuration=(4+Math.random()*6)+"s";
-    snow.style.animationDelay=Math.random()*5+"s";
-    snow.style.width=snow.style.height=(3+Math.random()*6)+"px";
-    document.body.appendChild(snow);
-}
+  function openMenu() {
+    const menu = document.getElementById('side-menu');
+    const backdrop = document.getElementById('menu-backdrop');
+    const toggle = document.querySelector('.menu-toggle');
+    if (menu) menu.classList.add('open');
+    if (backdrop) backdrop.classList.add('open');
+    if (toggle) toggle.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeMenu() {
+    const menu = document.getElementById('side-menu');
+    const backdrop = document.getElementById('menu-backdrop');
+    const toggle = document.querySelector('.menu-toggle');
+    if (menu) menu.classList.remove('open');
+    if (backdrop) backdrop.classList.remove('open');
+    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMenu();
+  });
+
+  (function initSkyParticles() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    const layer = document.querySelector('.sky-particles');
+    if (!layer) return;
+
+    const isMobile = window.innerWidth < 600;
+    const count = isMobile ? 16 : 28;
+    const fragment = document.createDocumentFragment();
+
+    for (let i = 0; i < count; i++) {
+      const flake = document.createElement('span');
+      const isSparkle = i % 4 === 0;
+      const size = isSparkle ? (6 + Math.random() * 5) : (4 + Math.random() * 6);
+
+      flake.className = isSparkle ? 'sky-flake sparkle' : 'sky-flake';
+      flake.style.width = `${size}px`;
+      flake.style.height = `${size}px`;
+      flake.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+      flake.style.animationDuration = `${(7 + Math.random() * 8).toFixed(2)}s`;
+      flake.style.animationDelay = `${(-Math.random() * 12).toFixed(2)}s`;
+
+      fragment.appendChild(flake);
+    }
+
+    layer.appendChild(fragment);
+  })();
 </script>
+<script src="script.js"></script>
+
 </body>
 </html>

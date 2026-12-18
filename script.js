@@ -190,11 +190,11 @@ async function lookupRobloxUser() {
     const avatarImg = document.getElementById('robloxAvatar');
 
     if (avatarImg) {
-      avatarImg.src = user.avatar || 'assets/icons/player.png';
+      avatarImg.src = user.avatar || 'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3239';
 
       avatarImg.onerror = () => {
         avatarImg.onerror = null;
-        avatarImg.src = 'assets/icons/player.png';
+        avatarImg.src = 'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3239';
       };
     }
 
@@ -536,44 +536,6 @@ document.addEventListener('DOMContentLoaded', () => {
         closePaymentModal();
       }
     });
-});
-
-/* ===== SKYPAYKH WHITE SNOWFLAKES ❄️ ===== */
-
-document.addEventListener('DOMContentLoaded', function () {
-  if (document.querySelector('.snow-container')) return;
-
-  const container = document.createElement('div');
-  container.className = 'snow-container';
-
-  Object.assign(container.style, {
-    position: 'fixed',
-    inset: '0',
-    overflow: 'hidden',
-    pointerEvents: 'none',
-    zIndex: '9998'
-  });
-
-  document.body.appendChild(container);
-
-  for (let i = 0; i < 35; i++) {
-    const snow = document.createElement('span');
-
-    snow.className = 'snow';
-    snow.textContent = '❄️';
-
-    snow.style.left = Math.random() * 100 + 'vw';
-    snow.style.fontSize =
-      (12 + Math.random() * 14) + 'px';
-
-    snow.style.animationDuration =
-      (6 + Math.random() * 10) + 's';
-
-    snow.style.animationDelay =
-      (Math.random() * 10) + 's';
-
-    container.appendChild(snow);
-  }
 });
 
 async function saveQrCode() {
