@@ -10,8 +10,8 @@
 
 body{
     font-family:Arial,sans-serif;
-    background: linear-gradient(135deg, #e0f7fa, #b2ebf2, #80deea);
-    color:#fff;
+    background: linear-gradient(135deg, #FFFDF5, #F8F5E9, #F5F5DC);
+    color:#222;
     overflow-x:hidden;
     min-height:100vh;
     position:relative;
