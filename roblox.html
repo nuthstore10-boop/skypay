@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roblox Top Up | 𝙇𝙐𝙁𝙁𝙔</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">
+    <img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3003" alt="TONNY">
+    <div class="logo-text"><h1>𝙇𝙐𝙁𝙁𝙔</h1><p>Roblox Top Up</p></div>
+  </div>
+   <button onclick="openMenu()"
+  style="
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  border:2px solid white;
+  background:linear-gradient(120deg,#168BFA,#35C5F0,#B9F3FF);
+  color:white;
+  font-size:30px;
+  font-weight:bold;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  flex-shrink:0;
+  ">
+  ☰
+   </button>
+</header>
+  <div id="side-menu" class="side-menu">
+  <a href="javascript:void(0)" class="close-btn" onclick="closeMenu()">✕</a>
+  <a href="index.html">🏠 ទំព័រដើម</a>
+  <a href="roblox.html">🎮 Roblox</a>
+  <a href="https://t.me/rbeab_serj" target="_blank" rel="noopener">💬 support</a>
+  <a href="https://t.me/Bloxfruitreseller1230" target="_blank" rel="noopener">📞 ទំនាក់ទំនង</a>
+  </div>
+  <section>
+<section class="player-box" id="robloxLookup" style="background:#B9F3FF !important; color:#172554 !important;">
+  <h2>ពិនិត្យឈ្មោះ Roblox</h2>
+  <p class="roblox-help"></p>
+  <input type="text" id="player-id" placeholder="បញ្ចូល Roblox Username" autocomplete="off" maxlength="20">
+  <button id="checkPlayerBtn" type="button">ស្វែងរកអ្នកប្រើប្រាស់</button>
+  <div id="loading" class="roblox-status" style="display:none">⏳ កំពុងស្វែងរក...</div>
+  <div id="lookupError" class="roblox-error" role="alert" style="display:none"></div>
+  <div id="player-info" class="player-info" style="display:none">
+    <img id="robloxAvatar" src="assets/icons/player.png" class="player-avatar" alt="Roblox Avatar">
+    <div class="player-detail">
+      <h3 id="player-name">Roblox User</h3>
+      <p>Username: <strong id="robloxUsername">-</strong></p>
+      <p>User ID: <strong id="player-id-show">-</strong></p>
+    </div>
+  </div>
+  <p class="roblox-verified" id="verifiedMessage" style="display:none">✓ បានផ្ទៀងផ្ទាត់គណនី Roblox រួចរាល់</p>
+</section>
+<section class="package-section" id="packageSection">
+  <h2>ជ្រើសរើសកញ្ចប់ Robux</h2>
+  <p class="roblox-help">មិនដាក់អាខោនដែរជាប់ select / kid </p>
+  <div class="package-grid" id="robuxPackages">
+    <button class="package-card" type="button" data-name="50 Robux" data-price="0.40"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>50 Robux</h3><p>$0.40</p></button>
+    <button class="package-card" type="button" data-name="100 Robux" data-price="0.80"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>100 Robux</h3><p>$0.80</p></button>
+    <button class="package-card" type="button" data-name="200 Robux" data-price="1.60"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>200 Robux</h3><p>$1.60</p></button>
+    <button class="package-card" type="button" data-name="300 Robux" data-price="2.40"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>300 Robux</h3><p>$2.40</p></button>
+    <button class="package-card" type="button" data-name="400 Robux" data-price="3.30"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>400 Robux</h3><p>$3.30</p></button>
+    <button class="package-card" type="button" data-name="500 Robux" data-price="3.99"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>500 Robux</h3><p>$3.99</p></button>
+    <button class="package-card" type="button" data-name="1000 Robux" data-price="7.99"><img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3054" alt="Robux"><h3>1000 Robux</h3><p>$7.99</p></button>
+  </div>
+</section>
+<section id="paymentSection" class="payment-section">
+  <h2 class="payment-title">ជ្រើសរើស ធនាគារ</h2>
+  <label class="pay-card"><img src="assets/icons/aba.png" class="pay-logo" alt="ABA"><div class="pay-info"><h3>ABA Bank</h3><p>Scan with ABA App</p></div><input type="radio" name="payment" value="aba" checked></label>
+  <label class="pay-card"><img src="assets/icons/acleda.png" class="pay-logo" alt="ACLEDA"><div class="pay-info"><h3>ACLEDA Bank</h3><p>Mobile Banking</p></div><input type="radio" name="payment" value="acleda"></label>
+  <label class="pay-card"><img src="assets/icons/khqr.png" class="pay-logo" alt="KHQR"><div class="pay-info"><h3>KHQR</h3><p>Universal QR Payment</p></div><input type="radio" name="payment" value="khqr"></label>
+  <div class="summary-card"><div class="summary-row"><span id="selectedPackage">មិនទាន់ជ្រើសរើស</span><span id="selectedPrice">$0.00</span></div><div class="summary-row"><span>Roblox Username</span><span id="summaryUsername">-</span></div></div>
+  <button id="payNow" class="pay-btn" type="button">បន្តបង់ប្រាក់</button>
+</section>
+
+<div id="khqrModal" class="khqr-modal">
+  <div class="khqr-sheet">
+    <button id="closeKhqr" class="close-khqr" type="button">✕</button>
+
+    <h2>ស្កែន QR ដើម្បីបង់លុយ</h2>
+
+    <img id="khqrImage"
+      src="assets/icons/aba-qr.jpg"
+      class="khqr-image"
+      alt="Payment QR">
+
+    <button type="button" onclick="saveQrCode()"
+style="
+display:block;
+width:90%;
+max-width:380px;
+min-height:58px;
+margin:22px auto;
+border:0;
+border-radius:18px;
+background:linear-gradient(135deg,#168BFA,#35C5F0);
+color:white;
+font-size:20px;
+font-weight:800;
+box-shadow:0 7px 18px rgba(22,139,250,.3);
+">
+$ រក្សាទុករូបភាព QR
+    </button>
+
+    <p>សូមស្កេន QR ដើម្បីបង់ប្រាក់</p>
+
+    <div class="payment-timer">
+      ⏱ <span id="paymentCountdown">02:00</span>
+    </div>
+
+    <p id="paymentExpired"
+      style="display:none;color:red;font-weight:bold">
+      ពេលវេលាបង់ប្រាក់បានផុតកំណត់!
+    </p>
+
+    <p class="roblox-help">
+      សូមផ្ញើវិក្កយបត្របង់ប្រាក់ទៅ Admin ផ្ទៀងផ្ទាត់
+    </p>
+<a href="https://t.me/Bloxfruitreseller1230"
+target="_blank"
+rel="noopener"
+style="
+display:flex;
+width:90%;
+max-width:420px;
+min-height:68px;
+margin:25px auto;
+padding:12px;
+box-sizing:border-box;
+align-items:center;
+justify-content:center;
+text-align:center;
+text-decoration:none;
+border-radius:18px;
+background:linear-gradient(135deg,#6938EF,#A044FF);
+color:white;
+font-size:20px;
+font-weight:800;
+box-shadow:0 8px 20px rgba(105,56,239,.3);
+">
+📄 ផ្ញើវិក្កយបត្រទៅ Telegram
+</a>
+  </div>
+</div>
+
+<footer class="site-footer">© 2026 𝙇𝙐𝙁𝙁𝙔 Roblox Top Up. All Rights Reserved.</footer>
+
+  <script src="script.js">
+  
+
+</script>
+</body>
+  </html>
+  
