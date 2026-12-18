@@ -160,8 +160,7 @@ async function beginPayment() {
   }
 
   if (modal) {
-    modal.classList.add('active');
-    startPaymentCountdown();
+  modal.classList.add('active');
   }
 }
 
