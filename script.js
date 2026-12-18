@@ -8,8 +8,7 @@ const ROBLOX_API_PROXY = `${SKYPAYKH_WORKER}/lookup`;
 
 let verifiedRobloxUser = null;
 let selectedRobuxPackage = null;
-let paymentTimer = null;
-let countdownSeconds = 120;
+// Countdown disabled
 
 function openMenu() { document.getElementById('side-menu')?.classList.add('active'); }
 function closeMenu() { document.getElementById('side-menu')?.classList.remove('active'); }
