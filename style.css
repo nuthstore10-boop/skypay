@@ -2406,3 +2406,8 @@ body {
 #side-menu .close-btn {
     color: #0f766e !important;
 }
+.payment-timer,
+#paymentCountdown,
+#paymentExpired {
+    display: none !important;
+}
