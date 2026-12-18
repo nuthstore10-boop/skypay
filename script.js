@@ -110,22 +110,7 @@ function selectPackage(card) {
   document.getElementById('selectedPrice').textContent = `$${selectedRobuxPackage.price.toFixed(2)}`;
 }
 
-function startPaymentCountdown() {
-  clearInterval(paymentTimer);
-  countdownSeconds = 120;
-  const output = document.getElementById('paymentCountdown');
-  const expired = document.getElementById('paymentExpired');
-  setVisible(expired, false);
-  const tick = () => {
-    const m = String(Math.floor(countdownSeconds / 60)).padStart(2, '0');
-    const s = String(countdownSeconds % 60).padStart(2, '0');
-    if (output) output.textContent = `${m}:${s}`;
-    if (countdownSeconds <= 0) {
-      clearInterval(paymentTimer); setVisible(expired, true);
-    } else countdownSeconds -= 1;
-  };
-  tick(); paymentTimer = setInterval(tick, 1000);
-}
+
 
 function closePaymentModal() {
   document.getElementById('khqrModal')?.classList.remove('active');
