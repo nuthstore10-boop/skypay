@@ -10,6 +10,8 @@ let verifiedRobloxUser = null;
 let selectedRobuxPackage = null;
 let paymentTimer = null;
 let countdownSeconds = 120;
+let orderCheckTimer = null;
+let activeOrderId = null;
 
 function openMenu() { document.getElementById('side-menu')?.classList.add('active'); }
 function closeMenu() { document.getElementById('side-menu')?.classList.remove('active'); }
@@ -131,7 +133,7 @@ function startPaymentCountdown() {
 function closePaymentModal() {
   document.getElementById('khqrModal')?.classList.remove('active');
   clearInterval(paymentTimer);
-  clearInterval(orderCheckTimer);
+  // Keep checking an order after the payment window is closed.
 }
 
 
@@ -166,19 +168,71 @@ async function beginPayment() {
     return;
   }
 
-  // This stage only displays the store's configured QR for manual payment.
-  // It deliberately does NOT submit a supplier order before payment is verified.
+  // Manual QR payment is retained. The order is sent to Telegram only after
+  // the customer says they have paid; an admin must verify the receipt and approve.
   const modal = document.getElementById('khqrModal');
   const qrImage = document.getElementById('khqrImage');
+  const submitButton = document.getElementById('submitPaidOrder');
+  const statusBox = document.getElementById('orderSubmitStatus');
+  activeOrderId = null;
+  if (submitButton) { submitButton.disabled = false; submitButton.textContent = 'ខ្ញុំបានបង់ប្រាក់រួចរាល់'; }
+  if (statusBox) statusBox.textContent = '';
+  if (qrImage && !qrImage.getAttribute('src')) qrImage.src = 'assets/icons/aba-qr.jpg';
+  if (modal) { modal.classList.add('active'); startPaymentCountdown(); }
+}
 
-  if (qrImage && !qrImage.getAttribute('src')) {
-    qrImage.src = 'assets/icons/aba-qr.jpg';
+async function submitPaidOrder() {
+  if (!verifiedRobloxUser || !selectedRobuxPackage) return;
+  const button = document.getElementById('submitPaidOrder');
+  const statusBox = document.getElementById('orderSubmitStatus');
+  if (activeOrderId) return;
+  if (button) { button.disabled = true; button.textContent = 'កំពុងបញ្ជូន Order...'; }
+  if (statusBox) statusBox.textContent = 'កំពុងផ្ញើព័ត៌មានទៅ Telegram Admin...';
+  try {
+    const response = await fetch(`${SKYPAYKH_WORKER}/order`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        username: verifiedRobloxUser.username,
+        userId: String(verifiedRobloxUser.id),
+        displayName: verifiedRobloxUser.displayName || '',
+        packageName: selectedRobuxPackage.name
+      })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.success || !data.orderId) throw new Error(data.message || 'មិនអាចបញ្ជូន Order បានទេ');
+    activeOrderId = data.orderId;
+    if (statusBox) statusBox.textContent = `Order ${activeOrderId} បានផ្ញើទៅ Admin ហើយ។ សូមរង់ចាំ Admin ផ្ទៀងផ្ទាត់ការបង់ប្រាក់។`;
+    if (button) button.textContent = 'បានផ្ញើ Order រួចហើយ';
+    clearInterval(orderCheckTimer);
+    orderCheckTimer = setInterval(checkOrderStatus, 8000);
+    checkOrderStatus();
+  } catch (error) {
+    if (statusBox) statusBox.textContent = error.message || 'មានបញ្ហាក្នុងការផ្ញើ Order។';
+    if (button) { button.disabled = false; button.textContent = 'ព្យាយាមផ្ញើ Order ម្តងទៀត'; }
   }
+}
 
-  if (modal) {
-    modal.classList.add('active');
-    startPaymentCountdown();
-  }
+async function checkOrderStatus() {
+  if (!activeOrderId) return;
+  const statusBox = document.getElementById('orderSubmitStatus');
+  try {
+    const response = await fetch(`${SKYPAYKH_WORKER}/status?id=${encodeURIComponent(activeOrderId)}`, { headers: { 'Accept': 'application/json' } });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.success) return;
+    const messages = {
+      pending: '⏳ កំពុងរង់ចាំ Admin ផ្ទៀងផ្ទាត់ការបង់ប្រាក់។',
+      supplier_submitting: '📨 កំពុងបញ្ជូន Order ទៅ BuySellRobux...',
+      supplier_pending: '✅ BuySellRobux បានទទួល Order ហើយ។ កំពុងរង់ចាំ Robux...',
+      checking: '🔎 Supplier កំពុងពិនិត្យ Order...',
+      supplier_unknown: '⚠️ មិនទាន់ទទួលបានលទ្ធផលច្បាស់ពី Supplier។ សូមទាក់ទង Admin។',
+      delivered: '🎉 Robux ត្រូវបានបញ្ជូនជូនរួចរាល់!',
+      failed: '❌ Order មិនអាចបញ្ចប់បានទេ។ សូមទាក់ទង Admin។',
+      cancelled: '❌ Order ត្រូវបានបោះបង់។'
+    };
+    if (statusBox) statusBox.textContent = `${messages[data.status] || data.message || data.status} (${data.delivered || 0}/${data.requested || selectedRobuxPackage?.name || ''})`;
+    if (['delivered', 'failed', 'cancelled', 'supplier_unknown'].includes(data.status)) clearInterval(orderCheckTimer);
+  } catch (_) { /* temporary network issue; next poll will retry */ }
 }
 
 
@@ -296,6 +350,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('closeKhqr')
     ?.addEventListener('click', closePaymentModal);
+
+  document.getElementById('submitPaidOrder')
+    ?.addEventListener('click', submitPaidOrder);
 
   document.getElementById('khqrModal')
     ?.addEventListener('click', event => {

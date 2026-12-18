@@ -1,0 +1,54 @@
+SKYPAYKH — កំណែភ្ជាប់ BuySellRobux + Telegram ដូច TONNY / LUFFY
+=================================================================
+
+លំហូរបញ្ជាទិញ
+1. អតិថិជនពិនិត្យ Roblox Username និងជ្រើសរើសកញ្ចប់ Robux។
+2. Website បង្ហាញ QR រូបភាពដែលមានស្រាប់ (មិនមែន ABA Dynamic QR API)។
+3. អតិថិជនបង់ប្រាក់ ហើយផ្ញើវិក្កយបត្រទៅ Telegram Admin តាមតំណនៅលើ Website។
+4. អតិថិជនចុច “ខ្ញុំបានបង់ប្រាក់រួចរាល់” ដើម្បីបង្កើត Order ទៅ Telegram Bot របស់ SKYPAYKH។
+5. Admin ពិនិត្យវិក្កយបត្រដោយដៃ រួចចុច Approve ឬ Cancel ក្នុង Telegram។
+6. ពេល Approve Worker បញ្ជូន Order ទៅ BuySellRobux ដោយ API Key របស់ SKYPAYKH ផ្ទាល់។
+7. Website ពិនិត្យស្ថានភាព Supplier ហើយបង្ហាញ Delivered / Failed។
+
+ចំណាំ៖ ដោយមិនប្រើ ABA API ប្រព័ន្ធមិនអាចដឹងដោយស្វ័យប្រវត្តិថាប្រាក់ចូលពិតឬអត់ទេ។ Admin ត្រូវពិនិត្យប្រាក់/វិក្កយបត្រមុនចុច Approve។ កុំ Approve ប្រសិនបើមិនទាន់បានផ្ទៀងផ្ទាត់។
+
+A. CLOUDFLARE WORKER
+1. បើក Worker: https://skypaykh.nuthstore10.workers.dev
+2. ចូល Edit Code ហើយដាក់កូដក្នុង cloudflare-worker/skypaykh-worker.js ជំនួសកូដ Worker ចាស់របស់ SKYPAYKH ប៉ុណ្ណោះ។
+3. Settings > Bindings > Add > KV Namespace:
+   - Variable name: SKYPAY_ORDERS
+   - Select/Create KV namespace ឈ្មោះ SKYPAY_ORDERS
+4. Settings > Variables and Secrets ត្រូវមាន:
+   - BOT_TOKEN (Secret): Telegram Bot Token ថ្មីរបស់ SKYPAYKH
+   - ADMIN_ID (Variable/Secret): Telegram Admin ID របស់ SKYPAYKH
+   - BUYSELLROBUX_API_KEY (Secret): API Key ថ្មីរបស់ SKYPAYKH
+   - TELEGRAM_WEBHOOK_SECRET (Secret): បង្កើតអក្សរចៃដន្យយ៉ាងតិច 32 តួ
+   - WEBHOOK_SETUP_KEY (Secret): បង្កើតអក្សរចៃដន្យមួយទៀត
+5. Deploy Worker។
+6. បើក URL ខាងក្រោម ដោយជំនួស SETUP_KEY ជាតម្លៃ WEBHOOK_SETUP_KEY របស់អ្នក:
+   https://skypaykh.nuthstore10.workers.dev/setup-webhook?key=SETUP_KEY
+   ត្រូវឃើញ success:true។
+7. បើក https://skypaykh.nuthstore10.workers.dev/health
+   ត្រូវឃើញ telegramConfigured:true, supplierConfigured:true, kvConfigured:true។
+
+B. WEBSITE / RENDER
+- Website ZIP នេះប្រើ Worker URL: https://skypaykh.nuthstore10.workers.dev
+- Render Start Command: npm start
+- មិនត្រូវដាក់ Bot Token, Admin ID ឬ BuySellRobux API Key ក្នុង script.js ឡើយ។
+- រក្សារូប QR របស់អ្នកនៅ assets/icons/aba-qr.jpg ឬប្តូររូបតាម HTML ដោយខ្លួនឯង។
+- Telegram receipt link នៅ roblox.html នៅតែជា https://t.me/Bloxfruitreseller1230; ប្តូរទៅ Telegram support របស់អ្នកប្រសិនបើត្រូវការ។
+
+C. កញ្ចប់ / តម្លៃដែល Worker ពិនិត្យពី Server
+50 Robux   $0.40
+100 Robux  $0.80
+200 Robux  $1.60
+300 Robux  $2.40
+400 Robux  $3.30
+500 Robux  $3.99
+1000 Robux $7.99
+
+សុវត្ថិភាព និងការបំបែកប្រព័ន្ធ
+- Worker នេះប្រើ Bot, Admin ID និង BuySellRobux API Key របស់ SKYPAYKH តែប៉ុណ្ណោះ។
+- មិនប្រើ Worker/Token/API Key របស់ TONNY, LUFFY ឬ HENGZZ ទេ។
+- មិនមាន Wallet, D1 ឬ ABA API នៅក្នុងកំណែនេះទេ។
+- កុំចែករំលែក Bot Token, API Key ឬ WEBHOOK_SETUP_KEY ជាមួយអ្នកណា។
