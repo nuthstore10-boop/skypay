@@ -72,6 +72,46 @@
     }
   }
 
+  /* 15-minute payment countdown & admin redirect styles */
+  .payment-timer {
+    margin: 10px auto 12px;
+    padding: 8px 14px;
+    display: inline-block;
+    border-radius: 10px;
+    background: #eef6ff;
+    color: #0b5ed7;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .payment-timer.expired {
+    background: #fdecec;
+    color: #c92a2a;
+  }
+
+  .send-admin-btn {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin: 10px auto 0;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 10px;
+    background: #0088cc;
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .send-admin-btn:disabled {
+    background: #9aa5b1;
+    cursor: not-allowed;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .sky-particles {
       display: none;
@@ -142,14 +182,10 @@
       <div class="pay-info"><h3>ABA Bank</h3><p>Scan with ABA App</p></div>
       <input type="radio" name="payment" value="aba" checked>
     </label>
-    <label class="pay-card">
-      <img src="assets/icons/acleda.png" class="pay-logo" alt="ACLEDA">
-      <div class="pay-info"><h3>ACLEDA Bank</h3><p>Mobile Banking</p></div>
-      <input type="radio" name="payment" value="acleda">
-    </label>
+   
     <label class="pay-card">
       <img src="assets/icons/khqr.png" class="pay-logo" alt="KHQR">
-      <div class="pay-info"><h3>KHQR</h3><p>Universal QR Payment</p></div>
+      <div class="pay-info"><h3>KHQR</h3><p> QR Payment</p></div>
       <input type="radio" name="payment" value="khqr">
     </label>
     <div class="summary-card">
@@ -164,11 +200,13 @@
   <div class="khqr-sheet">
     <button id="closeKhqr" class="close-khqr" type="button" aria-label="Close">✕</button>
     <h2 id="khqrTitle">ស្កែន QR ដើម្បីបង់លុយ</h2>
+    <div id="paymentTimer" class="payment-timer">⏳ ពេលវេលានៅសល់: 15:00</div>
     <img id="khqrImage"
-      src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3183"
+      src="assets/icons/screenshot_20261219_184333_com.ababank.payway.png"
       class="khqr-image"
       alt="Payment QR">
     <button type="button" onclick="saveQrCode()" class="save-qr">$ រក្សាទុករូបភាព QR</button>
+    <button id="sendToAdminBtn" type="button" class="send-admin-btn">ផ្ញើវិក្កយបត្រទៅ Admin</button>
     <p id="orderStatusMessage"
        role="status"
        aria-live="polite"
@@ -213,5 +251,93 @@
   })();
 </script>
 <script src="script.js"></script>
+<script>
+  (function initPaymentTimerAndAdmin() {
+    const ADMIN_TELEGRAM = 'nuth_robux'; // t.me/nuth_robux
+    const PAYMENT_SECONDS = 15 * 60; // 15 minutes
+
+    const payNowBtn = document.getElementById('payNow');
+    const closeKhqrBtn = document.getElementById('closeKhqr');
+    const timerEl = document.getElementById('paymentTimer');
+    const sendAdminBtn = document.getElementById('sendToAdminBtn');
+    const statusMsg = document.getElementById('orderStatusMessage');
+
+    let timerInterval = null;
+    let remaining = PAYMENT_SECONDS;
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      remaining = PAYMENT_SECONDS;
+      timerEl.classList.remove('expired');
+      sendAdminBtn.disabled = false;
+      if (statusMsg) statusMsg.style.display = 'none';
+      timerEl.textContent = `⏳ ពេលវេលានៅសល់: ${formatTime(remaining)}`;
+
+      timerInterval = setInterval(() => {
+        remaining--;
+        if (remaining <= 0) {
+          stopTimer();
+          timerEl.textContent = '⚠ ផុតកំណត់ពេលបង់ប្រាក់ (15 នាទី)';
+          timerEl.classList.add('expired');
+          sendAdminBtn.disabled = true;
+          if (statusMsg) {
+            statusMsg.textContent = 'សូមបិទ ហើយចុច "បន្តបង់ប្រាក់" ម្ដងទៀតដើម្បីបង្កើតការបញ្ជាទិញថ្មី។';
+            statusMsg.style.display = 'block';
+            statusMsg.style.color = '#c92a2a';
+          }
+          return;
+        }
+        timerEl.textContent = `⏳ ពេលវេលានៅសល់: ${formatTime(remaining)}`;
+      }, 1000);
+    }
+
+    function sendOrderToAdmin() {
+      const pkg = document.getElementById('selectedPackage')?.textContent?.trim() || '-';
+      const price = document.getElementById('selectedPrice')?.textContent?.trim() || '$0.00';
+      const username = document.getElementById('summaryUsername')?.textContent?.trim() ||
+                       document.getElementById('player-id')?.value?.trim() || '-';
+      const bank = document.querySelector('input[name="payment"]:checked')?.value?.toUpperCase() || 'ABA';
+
+      const message = [
+        'សួស្តី Admin! ខ្ញុំបានបង់ប្រាក់រួចហើយ៖',
+        `• Roblox Username: ${username}`,
+        `• កញ្ចប់: ${pkg}`,
+        `• តម្លៃ: ${price}`,
+        `• ធនាគារ: ${bank}`,
+        `• ពេលវេលានៅសល់: ${formatTime(remaining)}`
+      ].join('\n');
+
+      const tgUrl = `https://t.me/${ADMIN_TELEGRAM}?text=${encodeURIComponent(message)}`;
+      window.open(tgUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    if (payNowBtn) {
+      payNowBtn.addEventListener('click', () => {
+        startTimer();
+      });
+    }
+
+    if (closeKhqrBtn) {
+      closeKhqrBtn.addEventListener('click', stopTimer);
+    }
+
+    if (sendAdminBtn) {
+      sendAdminBtn.addEventListener('click', sendOrderToAdmin);
+    }
+  })();
+</script>
 </body>
 </html>
