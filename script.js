@@ -1,10 +1,9 @@
-
 /* SKYPAYKH Roblox Top Up frontend */
 'use strict';
 
-// Cloudflare Worker proxy configured for this store.
+// Cloudflare Worker configured for this store.
 const SKYPAYKH_WORKER = 'https://skypaykh.nuthstore10.workers.dev';
-const ROBLOX_API_PROXY = `${SKYPAYKH_WORKER}/lookup`;
+const ROBLOX_API_PROXY = `${SKYPAYKH_WORKER}/api/roblox`;
 
 let verifiedRobloxUser = null;
 let selectedRobuxPackage = null;
@@ -108,7 +107,8 @@ async function lookupRobloxUser() {
   const info = document.getElementById('player-info');
   const verified = document.getElementById('verifiedMessage');
 
-  const username = (input?.value || '').trim();
+  const username = (input?.value || '').trim().replace(/^@+/, '');
+  if (input) input.value = username;
 
   verifiedRobloxUser = null;
   selectedRobuxPackage = null;
@@ -134,7 +134,7 @@ async function lookupRobloxUser() {
 
   if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) {
     if (errorBox) {
-      errorBox.textContent = 'សូមបញ្ចូល Username ត្រឹមត្រូវ (kimsswy)';
+      errorBox.textContent = 'សូមបញ្ចូល Username ត្រឹមត្រូវ (3-20 តួអក្សរ)';
       setVisible(errorBox, true);
     }
     return;
@@ -148,14 +148,13 @@ async function lookupRobloxUser() {
   }
 
   try {
-    const response = await fetch(ROBLOX_API_PROXY, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify({ username })
-    });
+    const response = await fetch(
+      `${ROBLOX_API_PROXY}?username=${encodeURIComponent(username)}`,
+      {
+        method: 'GET',
+        headers: { 'Accept': 'application/json' }
+      }
+    );
 
     const data = await response.json().catch(() => ({}));
 
@@ -254,7 +253,6 @@ function selectPackage(card) {
     price: Number(card.dataset.price)
   };
 
-  // A different package needs a new order.
   currentOrderKey = '';
   currentOrderId = '';
 
@@ -291,8 +289,6 @@ function closeOrderResult() {
 
 window.closeOrderResult = closeOrderResult;
 
-// Continue payment:
-// Show QR and automatically create a pending order for Telegram Admin.
 async function beginPayment() {
   if (!verifiedRobloxUser) {
     alert('សូមបញ្ចូល Roblox Username ជាមុនសិន!');
@@ -317,13 +313,10 @@ async function beginPayment() {
       'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3183';
   }
 
-  // Display QR immediately.
   modal?.classList.add('active');
 
-  const orderKey =
-    `${verifiedRobloxUser.id}|${selectedRobuxPackage.name}`;
+  const orderKey = `${verifiedRobloxUser.id}|${selectedRobuxPackage.name}`;
 
-  // Do not create the same order twice.
   if (currentOrderKey === orderKey && currentOrderId) {
     if (message) {
       message.style.display = 'block';
@@ -331,24 +324,20 @@ async function beginPayment() {
       message.textContent =
         `Order ${currentOrderId} បានផ្ញើទៅ Admin រួចហើយ។ សូមបង់ប្រាក់តាម QR។`;
     }
-
     return;
   }
 
-  // Prevent repeated clicks while request is running.
   if (orderRequestInProgress) return;
-
   orderRequestInProgress = true;
 
   if (message) {
     message.style.display = 'block';
     message.style.color = '#168BFA';
-    message.textContent =
-      '⏳ កំពុងផ្ញើ Order ទៅ Telegram Admin...';
+    message.textContent = '⏳ កំពុងផ្ញើ Order ទៅ Telegram Admin...';
   }
 
   try {
-    const response = await fetch(`${SKYPAYKH_WORKER}/order`, {
+    const response = await fetch(`${SKYPAYKH_WORKER}/api/orders`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -365,14 +354,8 @@ async function beginPayment() {
 
     const result = await response.json().catch(() => ({}));
 
-    if (
-      !response.ok ||
-      result.success === false ||
-      !result.orderId
-    ) {
-      throw new Error(
-        result.message || `HTTP ${response.status}`
-      );
+    if (!response.ok || result.success === false || !result.orderId) {
+      throw new Error(result.error || result.message || `HTTP ${response.status}`);
     }
 
     currentOrderKey = orderKey;
@@ -381,7 +364,6 @@ async function beginPayment() {
     if (message) {
       message.style.display = 'block';
       message.style.color = '#15803d';
-
       message.textContent =
         `✓ Order ${result.orderId} បានផ្ញើទៅ Admin ជោគជ័យ។ សូមបង់ប្រាក់តាម QR ហើយរង់ចាំ Admin ផ្ទៀងផ្ទាត់។`;
     }
@@ -390,13 +372,9 @@ async function beginPayment() {
     if (message) {
       message.style.display = 'block';
       message.style.color = '#dc2626';
-
       message.textContent =
-        'ផ្ញើ Order មិនបានទេ៖ ' +
-        error.message +
-        '។ សូមចុច បន្តបង់ប្រាក់ ម្ដងទៀត។';
+        'ផ្ញើ Order មិនបានទេ៖ ' + error.message + '។ សូមចុច បន្តបង់ប្រាក់ ម្ដងទៀត។';
     }
-
   } finally {
     orderRequestInProgress = false;
   }
@@ -406,10 +384,7 @@ function initBanner() {
   const banner = document.getElementById('banner');
   const slider = document.querySelector('.banner-slider');
 
-  if (!banner || !slider) {
-    console.warn('Banner element not found');
-    return;
-  }
+  if (!banner || !slider) return;
 
   const bannerImages = [
     'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/3308',
@@ -427,20 +402,13 @@ function initBanner() {
   function updateDots() {
     dots.forEach((dot, i) => {
       dot.classList.toggle('active', i === current);
-
-      dot.setAttribute(
-        'aria-current',
-        i === current ? 'true' : 'false'
-      );
+      dot.setAttribute('aria-current', i === current ? 'true' : 'false');
     });
   }
 
   function showBanner(index) {
     if (changing) return;
-
-    const next =
-      (index + bannerImages.length) % bannerImages.length;
-
+    const next = (index + bannerImages.length) % bannerImages.length;
     if (next === current) return;
 
     changing = true;
@@ -449,7 +417,6 @@ function initBanner() {
     setTimeout(() => {
       current = next;
       banner.src = bannerImages[current];
-
       updateDots();
 
       banner.onload = () => {
@@ -458,20 +425,15 @@ function initBanner() {
       };
 
       banner.onerror = () => {
-        console.error('Banner image failed:', banner.src);
         banner.style.opacity = '1';
         changing = false;
       };
-
     }, 400);
   }
 
   function restartAuto() {
     clearInterval(timer);
-
-    timer = setInterval(() => {
-      showBanner(current + 1);
-    }, 5000);
+    timer = setInterval(() => showBanner(current + 1), 5000);
   }
 
   dots.forEach((dot, i) => {
@@ -482,17 +444,12 @@ function initBanner() {
   });
 
   slider.addEventListener('touchstart', event => {
-    if (event.touches.length) {
-      startX = event.touches[0].clientX;
-    }
+    if (event.touches.length) startX = event.touches[0].clientX;
   }, { passive: true });
 
   slider.addEventListener('touchend', event => {
     if (!event.changedTouches.length) return;
-
-    const dx =
-      event.changedTouches[0].clientX - startX;
-
+    const dx = event.changedTouches[0].clientX - startX;
     if (Math.abs(dx) > 45) {
       showBanner(current + (dx < 0 ? 1 : -1));
       restartAuto();
@@ -500,7 +457,6 @@ function initBanner() {
   }, { passive: true });
 
   banner.src = bannerImages[0];
-
   updateDots();
   restartAuto();
 }
@@ -520,9 +476,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
   document.querySelectorAll('.package-card')
-    .forEach(card => {
-      card.addEventListener('click', () => selectPackage(card));
-    });
+    .forEach(card => card.addEventListener('click', () => selectPackage(card)));
 
   document.getElementById('payNow')
     ?.addEventListener('click', beginPayment);
@@ -532,15 +486,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('khqrModal')
     ?.addEventListener('click', event => {
-      if (event.target.id === 'khqrModal') {
-        closePaymentModal();
-      }
+      if (event.target.id === 'khqrModal') closePaymentModal();
     });
 });
 
 async function saveQrCode() {
   const img = document.getElementById('khqrImage');
-
   if (!img || !img.src) {
     alert('រកមិនឃើញរូប QR ទេ!');
     return;
@@ -548,16 +499,11 @@ async function saveQrCode() {
 
   try {
     const response = await fetch(img.src);
-
-    if (!response.ok) {
-      throw new Error('Download failed');
-    }
+    if (!response.ok) throw new Error('Download failed');
 
     const blob = await response.blob();
     const url = URL.createObjectURL(blob);
-
     const link = document.createElement('a');
-
     link.href = url;
     link.download = 'SKYPAYKH-KHQR.png';
 
@@ -566,8 +512,7 @@ async function saveQrCode() {
     link.remove();
 
     setTimeout(() => URL.revokeObjectURL(url), 5000);
-
-  } catch (error) {
+  } catch {
     alert('មិនអាច Save QR បានទេ។ សូមពិនិត្យការភ្ជាប់រូប QR។');
   }
 }
