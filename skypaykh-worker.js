@@ -15,18 +15,19 @@ const CORS = {
   "Access-Control-Allow-Headers": "Content-Type"
 };
 const PACKAGES = {
-  "50 Robux": { amount: 50, price: 0.39 },
-  "100 Robux": { amount: 100, price: 0.75 },
-  "200 Robux": { amount: 200, price: 1.50 },
-  "300 Robux": { amount: 300, price: 2.25 },
-  "400 Robux": { amount: 400, price: 2.99 },
-  "500 Robux": { amount: 500, price: 3.75 },
-  "1000 Robux": { amount: 1000, price: 7.49 },
-  "1700 Robux": { amount: 1700, price: 12.74 },
-  "2000 Robux": { amount: 2000, price: 14.99 },
-  "3000 Robux": { amount: 3000, price: 22.49 },
-  "4000 Robux": { amount: 4000, price: 29.99 },
-  "5000 Robux": { amount: 5000, price: 37.49 }
+   "50 Robux": { amount: 50, price: 0.40 },
+  "100 Robux": { amount: 100, price: 0.80 },
+  "200 Robux": { amount: 200, price: 1.60 },
+  "300 Robux": { amount: 300, price: 2.40 },
+  "400 Robux": { amount: 400, price: 3.20 },
+  "500 Robux": { amount: 500, price: 4.00 },
+  "1000 Robux": { amount: 1000, price: 8.00 },
+  "1700 Robux": { amount: 1700, price: 13.60 },
+  "2000 Robux": { amount: 2000, price: 16.00 },
+  "3000 Robux": { amount: 3000, price: 24.00 },
+  "4000 Robux": { amount: 4000, price: 32.00 },
+  "5000 Robux": { amount: 5000, price: 40.00 }
+
 };
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: CORS });
 const now = () => Math.floor(Date.now() / 1000);
